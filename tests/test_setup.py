@@ -22,7 +22,7 @@ class SetupTests(unittest.TestCase):
         self.git('init', '-b', 'main', str(self.origin))
         self.git('-C', str(self.origin), 'config', 'user.name', 'Test')
         self.git('-C', str(self.origin), 'config', 'user.email', 'test@example.invalid')
-        for name in ('minimax_h3.py', 'minimax_h3_image.py'):
+        for name in ('minimax_h3.py', 'minimax_h3_image_old.py'):
             (self.origin / name).write_text('# fixture\n')
         self.git('-C', str(self.origin), 'add', '.')
         self.git('-C', str(self.origin), 'commit', '-m', 'fixture')
@@ -57,7 +57,7 @@ class SetupTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((self.base / 'model_download/.git').exists())
         self.assertEqual(self.calls(), ['-m pip install -U huggingface_hub hf_xet gdown',
-                                       'minimax_h3.py', 'minimax_h3_image.py'])
+                                       'minimax_h3.py', 'minimax_h3_image_old.py'])
 
     def test_missing_comfyui_stops_before_install_or_download(self):
         (self.base / 'ComfyUI').rmdir()

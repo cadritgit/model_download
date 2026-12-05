@@ -31,7 +31,7 @@ python3 -m pip install -U huggingface_hub hf_xet gdown
 printf '[3/4] Downloading MiniMax H3 video models and LoRAs...\n'
 python3 minimax_h3.py
 
-printf '[4/4] Downloading MiniMax H3 image VAE...\n'
-python3 minimax_h3_image.py
+printf '[4/4] Downloading the legacy MiniMax H3 image VAE...\n'
+python3 minimax_h3_image_old.py
 
 printf '\n[DONE] Both model download scripts completed successfully.\n'
