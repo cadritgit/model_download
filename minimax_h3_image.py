@@ -1,4 +1,4 @@
-"""Download official MiniMax H3 Image weights for ComfyUI (not H3 video).
+"""Download MiniMax H3 Image weights and the Character Swap LoRA (not H3 video).
 
 Install in the target environment: python3 -m pip install -U huggingface_hub hf_xet
 Preview: python3 minimax_h3_image.py --dry-run
@@ -21,6 +21,9 @@ BASE_FILES = (
     'vae/minimax_h3_image_vae_fp16.safetensors',
 )
 PROMPT_ENHANCER = 'text_encoders/qwen3.5_9b_w4a8_gptq.safetensors'
+SWAP_REPO = 'akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA'
+SWAP_REVISION = 'ddbf0193e2d7982e7c71ba8a119bfb981ebb4fd5'
+SWAP_LORA = 'h3_image_character_swap_v1.safetensors'
 
 
 def main(argv=None):
@@ -33,8 +36,10 @@ def main(argv=None):
     comfyui = args.comfyui_dir.expanduser()
     models_dir = comfyui / 'models'
     files = (*BASE_FILES, PROMPT_ENHANCER) if args.prompt_enhancer else BASE_FILES
-    for filename in files:
-        print(f'{REPO_ID}/{filename} -> {models_dir / filename}')
+    tasks = [(REPO_ID, REVISION, filename, models_dir) for filename in files]
+    tasks.append((SWAP_REPO, SWAP_REVISION, SWAP_LORA, models_dir / 'loras'))
+    for repo, _, filename, destination in tasks:
+        print(f'{repo}/{filename} -> {destination / filename}')
     if args.dry_run:
         return 0
     if not comfyui.is_dir():
@@ -45,9 +50,9 @@ def main(argv=None):
     except ImportError:
         print('Install dependencies: python3 -m pip install -U huggingface_hub hf_xet', file=sys.stderr)
         return 1
-    for filename in files:
+    for repo, revision, filename, destination in tasks:
         try:
-            hf_hub_download(repo_id=REPO_ID, filename=filename, revision=REVISION, local_dir=models_dir)
+            hf_hub_download(repo_id=repo, filename=filename, revision=revision, local_dir=destination)
         except Exception as exc:
             print(f'Download failed for {filename}: {exc}', file=sys.stderr)
             return 1

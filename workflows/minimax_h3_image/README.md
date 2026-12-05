@@ -4,7 +4,7 @@ Comfy-Org의 공식 템플릿 JSON 3개를 원본 그대로 보관한다. 저장
 
 - [텍스트로 이미지 생성](image_minimax_h3_image_t2i.json) — 텍스트 프롬프트로 새 이미지를 생성한다.
 - [이미지 편집](image_minimax_h3_image_edit.json) — `Load Image`에서 편집할 이미지로 교체한다.
-- [인물 교체](image_minimax_h3_image_character_swap.json) — 원본과 참조 인물 이미지를 넣는다. [`h3_image_character_swap_v1.safetensors`](https://huggingface.co/akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA/blob/main/h3_image_character_swap_v1.safetensors)가 `ComfyUI/models/loras/`에 별도로 필요하다.[3]
+- [인물 교체](image_minimax_h3_image_character_swap.json) — 원본과 참조 인물 이미지를 넣는다. 워크플로우가 사용하는 [`h3_image_character_swap_v1.safetensors`](https://huggingface.co/akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA/blob/ddbf0193e2d7982e7c71ba8a119bfb981ebb4fd5/h3_image_character_swap_v1.safetensors)는 [이미지 모델 설치 스크립트](../../setup_minimax_h3_image.sh)가 `ComfyUI/models/loras/`에 자동으로 받는다. 이미 설치했다면 같은 스크립트를 다시 실행하면 된다.[3]
 
 ## 실행 전 확인
 

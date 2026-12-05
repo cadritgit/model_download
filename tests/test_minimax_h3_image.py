@@ -21,6 +21,7 @@ BASE_FILES = (
     'vae/minimax_h3_image_vae_fp16.safetensors',
 )
 ENHANCER = 'text_encoders/qwen3.5_9b_w4a8_gptq.safetensors'
+SWAP_LORA = 'h3_image_character_swap_v1.safetensors'
 
 
 class ImageDownloaderTests(unittest.TestCase):
@@ -37,10 +38,11 @@ class ImageDownloaderTests(unittest.TestCase):
             self.assertEqual(downloader.main(['--dry-run', '--comfyui-dir', str(self.comfy)]), 0)
         for name in BASE_FILES:
             self.assertIn(str(self.comfy / 'models' / name), self.stdout.getvalue())
+        self.assertIn(str(self.comfy / 'models' / 'loras' / SWAP_LORA), self.stdout.getvalue())
         self.assertNotIn(ENHANCER, self.stdout.getvalue())
         self.assertFalse(self.comfy.exists())
 
-    def test_download_routes_default_and_optional_files_to_shared_models_root(self):
+    def test_download_routes_base_weights_and_swap_lora_to_comfyui(self):
         self.comfy.mkdir()
         for flags, names in [((), BASE_FILES), (('--prompt-enhancer',), (*BASE_FILES, ENHANCER))]:
             with self.subTest(flags=flags):
@@ -48,9 +50,14 @@ class ImageDownloaderTests(unittest.TestCase):
                 fake = SimpleNamespace(hf_hub_download=lambda **kwargs: calls.append(kwargs))
                 with patch.dict(sys.modules, {'huggingface_hub': fake}):
                     self.assertEqual(downloader.main(['--comfyui-dir', str(self.comfy), *flags]), 0)
-                self.assertEqual(calls, [dict(repo_id='Comfy-Org/MiniMax-H3-Image', filename=name,
-                                              revision='a70325ac34ca5c0c83df578bb5e02237460c1d8d',
-                                              local_dir=self.comfy / 'models') for name in names])
+                base_calls = [dict(repo_id='Comfy-Org/MiniMax-H3-Image', filename=name,
+                                   revision='a70325ac34ca5c0c83df578bb5e02237460c1d8d',
+                                   local_dir=self.comfy / 'models') for name in names]
+                self.assertEqual(calls, base_calls + [dict(
+                    repo_id='akatz-ai/MiniMax-H3-Image-Character-Swap-LoRA', filename=SWAP_LORA,
+                    revision='ddbf0193e2d7982e7c71ba8a119bfb981ebb4fd5',
+                    local_dir=self.comfy / 'models' / 'loras',
+                )])
 
     def test_download_failure_exits_nonzero_without_success(self):
         self.comfy.mkdir()
