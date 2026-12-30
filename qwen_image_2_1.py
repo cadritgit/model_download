@@ -16,7 +16,7 @@ REPO_ID = 'Comfy-Org/Qwen-Image-2.1'
 REVISION = 'a8342359c61979b06a8dafb1a47991fe1f30e994'
 DEFAULT_COMFYUI_DIR = '/workspace/runpod-slim/ComfyUI'
 DRIVE_URL = 'https://drive.google.com/uc?export=download&id=1Wu-smpFKbJ7iVIXQDF3mP9lC75QDy8aD'
-DRIVE_FILENAME = 'NSFW Qwen by TheseAlpacas V2.safetensors'
+DRIVE_FILENAME = 'T_Al_V2.safetensors'
 DRIVE_SIZE = 79744352
 DRIVE_SHA256 = '83aba822ad8ee10a1e836828f5088259d93bce7b5f3419b46dbc0258c2be46a9'
 

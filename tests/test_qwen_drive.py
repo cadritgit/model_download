@@ -49,7 +49,7 @@ class DriveTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()) as out:
             module.main(['--comfyui-dir', tmp, '--dry-run'])
             self.assertIn('1Wu-smpFKbJ7iVIXQDF3mP9lC75QDy8aD', out.getvalue())
-            self.assertIn('models/loras/NSFW Qwen by TheseAlpacas V2.safetensors', out.getvalue())
+            self.assertIn('models/loras/T_Al_V2.safetensors', out.getvalue())
             self.assertFalse((Path(tmp) / 'models').exists())
 
 

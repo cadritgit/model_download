@@ -2144,11 +2144,11 @@
               "Node name for S&R": "LoraLoaderModelOnly"
             },
             "widgets_values": [
-              "NSFW Qwen by TheseAlpacas V2.safetensors",
+              "T_Al_V2.safetensors",
               1
             ],
             "widgets_values_named": {
-              "lora_name": "NSFW Qwen by TheseAlpacas V2.safetensors",
+              "lora_name": "T_Al_V2.safetensors",
               "strength_model": 1
             }
           },
